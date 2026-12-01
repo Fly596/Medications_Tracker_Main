@@ -46,7 +46,7 @@ constructor(
 
     private fun fetchMedications(uid: String) {
         viewModelScope.launch {
-            medicationRepository.getMedicationsFlow().collect { medications ->
+            medicationRepository.observeMedications().collect { medications ->
                 _uiState.update { it.copy(userMedications = medications) }
             }
             /*newMedicationRepository.observeUserMedications(uid)

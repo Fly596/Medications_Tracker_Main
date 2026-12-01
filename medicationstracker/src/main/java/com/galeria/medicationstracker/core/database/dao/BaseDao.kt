@@ -1,6 +1,8 @@
 package com.galeria.medicationstracker.core.database.dao
 
 import androidx.room.Delete
+import androidx.room.Insert
+import androidx.room.OnConflictStrategy
 import androidx.room.Update
 import androidx.room.Upsert
 
@@ -11,28 +13,18 @@ import androidx.room.Upsert
  */
 interface BaseDao<T> {
 
-    /**
-     * Inserts or updates a single entity.
-     * @return The row ID of the inserted or updated entity.
-     */
+    @Insert(onConflict = OnConflictStrategy.ABORT)
+    suspend fun insert(entity: T): Long
+
     @Upsert
     suspend fun upsert(entity: T): Long
 
-    /**
-     * Inserts or updates a list of entities atomically.
-     */
     @Upsert
     suspend fun upsertAll(entities: List<T>)
 
-    /**
-     * Deletes a single entity from the database.
-     */
-    @Delete
-    suspend fun delete(entity: T)
-
-    /**
-     * Updates an existing entity in the database.
-     */
     @Update
-    suspend fun update(entity: T)
+    suspend fun update(entity: T): Int
+
+    @Delete
+    suspend fun delete(entity: T): Int
 }

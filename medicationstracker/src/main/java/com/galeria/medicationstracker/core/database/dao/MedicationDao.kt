@@ -4,6 +4,7 @@ import androidx.room.Dao
 import androidx.room.Query
 import com.galeria.medicationstracker.core.database.entity.MedicationEntity
 import kotlinx.coroutines.flow.Flow
+import java.time.DayOfWeek
 import java.time.LocalDate
 
 /**
@@ -27,15 +28,15 @@ interface MedicationDao : BaseDao<MedicationEntity> {
         WHERE (startDate IS NULL OR startDate <= :date)
           AND (endDate IS NULL OR endDate >= :date)
           AND daysOfWeek LIKE '%' || :dayOfWeek || '%'
-    """
+        """
     )
-    fun getMedicationsForDate(
+    fun observeMedicationsForDate(
         date: LocalDate,
-        dayOfWeek: String
+        dayOfWeek: DayOfWeek
     ): Flow<List<MedicationEntity>>
 
     @Query("DELETE FROM medications WHERE id = :medicationId")
-    suspend fun deleteMedicationById(medicationId: String)
+    suspend fun deleteMedicationById(medicationId: String): Int
 
     @Query("DELETE FROM medications")
     suspend fun clearAll()
