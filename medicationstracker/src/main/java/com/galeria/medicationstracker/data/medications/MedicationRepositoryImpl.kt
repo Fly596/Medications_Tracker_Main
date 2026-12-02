@@ -67,7 +67,7 @@ class MedicationRepositoryImpl @Inject constructor(
             }
         }
 
-    override suspend fun deleteMedication(medicationId: String): Result<Unit> =
+    override suspend fun deleteMedication(medicationId: String): Result<Int> =
         withContext(ioDispatcher) {
             runCatchingCancellable {
                 require(medicationId.isNotBlank()) { "Cannot delete medication with a blank ID." }

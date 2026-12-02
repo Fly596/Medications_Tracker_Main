@@ -30,6 +30,6 @@ interface MedicationRepository {
     suspend fun getMedication(medicationId: String): Result<Medication>
     suspend fun addMedication(medication: Medication): Result<String>
     suspend fun updateMedication(medication: Medication): Result<Unit>
-    suspend fun deleteMedication(medicationId: String): Result<Unit>
+    suspend fun deleteMedication(medicationId: String): Result<Int>
     //fun getTodayIntakes(): Flow<List<Medication>>
 }

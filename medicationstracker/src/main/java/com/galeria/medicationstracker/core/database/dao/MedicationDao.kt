@@ -25,9 +25,9 @@ interface MedicationDao : BaseDao<MedicationEntity> {
     @Query(
         """
         SELECT * FROM medications 
-        WHERE (startDate IS NULL OR startDate <= :date)
-          AND (endDate IS NULL OR endDate >= :date)
-          AND daysOfWeek LIKE '%' || :dayOfWeek || '%'
+        WHERE (start_date IS NULL OR start_date <= :date)
+          AND (end_date IS NULL OR end_date >= :date)
+          AND days_of_week LIKE '%' || :dayOfWeek || '%'
         """
     )
     fun observeMedicationsForDate(

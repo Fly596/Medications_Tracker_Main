@@ -7,6 +7,7 @@ import com.galeria.medicationstracker.core.firebase.model.UserDocument
 import com.galeria.medicationstracker.data.medications.mapper.toEntity
 import com.galeria.medicationstracker.domain.auth.model.User
 import com.galeria.medicationstracker.domain.medications.model.Medication
+import com.galeria.medicationstracker.utils.toLocalDate
 import com.galeria.medicationstracker.utils.toTimestamp
 import com.google.firebase.Timestamp
 import java.time.Instant
@@ -23,7 +24,7 @@ fun UserDocument.toEntity(): UserEntity = UserEntity(
     name = name,
     weightKg = weight,
     heightCm = height,
-    dateOfBirth = dateOfBirth?.toInstant()
+    dateOfBirth = dateOfBirth?.toLocalDate()
 )
 
 // Domain -> DTO
