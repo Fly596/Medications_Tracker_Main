@@ -7,8 +7,8 @@ fun UserEntity.toDomain(): User = User(
     id = id,
     email = email,
     name = name,
-    weight = weightKg,
-    height = heightCm,
+    weightKg = weightKg,
+    heightCm = heightCm,
     dateOfBirth = dateOfBirth
 )
 
@@ -16,7 +16,7 @@ fun User.toEntity(): UserEntity = UserEntity(
     id = id,
     email = email,
     name = name,
-    weightKg = weight,
-    heightCm = height,
+    weightKg = weightKg,
+    heightCm = heightCm,
     dateOfBirth = dateOfBirth
 )

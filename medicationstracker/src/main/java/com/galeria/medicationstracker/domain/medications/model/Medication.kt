@@ -1,9 +1,7 @@
 package com.galeria.medicationstracker.domain.medications.model
 
 import com.galeria.medicationstracker.data.MedicationForm
-import com.galeria.medicationstracker.data.NewUserMedication
-import com.galeria.medicationstracker.utils.toLocalDate
-import com.galeria.medicationstracker.utils.toTimestamp
+import java.time.DayOfWeek
 import java.time.LocalDate
 import java.time.LocalTime
 
@@ -14,10 +12,11 @@ data class Medication(
     val form: MedicationForm,
     val startDate: LocalDate?,
     val endDate: LocalDate?,
-    val daysOfWeek: List<String>,
+    val daysOfWeek: List<DayOfWeek>,
     val intakeTime: LocalTime
 )
 
+/*
 fun Medication.toNewUserMedication(): NewUserMedication = NewUserMedication(
     id = id,
     name = name,
@@ -40,4 +39,4 @@ fun NewUserMedication.toMedication(): Medication = Medication(
     intakeTime = LocalTime.parse(
         intakeTime
     )
-)
+)*/

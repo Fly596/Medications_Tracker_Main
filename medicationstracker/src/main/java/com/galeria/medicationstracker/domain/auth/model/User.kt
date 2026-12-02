@@ -1,12 +1,12 @@
 package com.galeria.medicationstracker.domain.auth.model
 
-import java.time.Instant
+import java.time.LocalDate
 
 data class User(
     val id: String,
-    val name: String,
     val email: String,
-    val weight: Float?,
-    val height: Float?,
-    val dateOfBirth: Instant?,
+    val name: String,
+    val weightKg: Float?,
+    val heightCm: Float?,
+    val dateOfBirth: LocalDate?,
 )

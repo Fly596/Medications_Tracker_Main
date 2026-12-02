@@ -32,8 +32,8 @@ fun User.toDocument(): UserDocument = UserDocument(
     id = id,
     email = email,
     name = name,
-    weight = weight,
-    height = height,
+    weight = weightKg,
+    height = heightCm,
     dateOfBirth = dateOfBirth?.toTimestamp()
 )
 
