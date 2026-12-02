@@ -9,7 +9,6 @@ import com.galeria.medicationstracker.data.NewMedicationRepository
 import com.galeria.medicationstracker.data.NewUserIntake
 import com.galeria.medicationstracker.data.NewUserMedication
 import com.galeria.medicationstracker.domain.medications.model.IntakeStatus
-import com.galeria.medicationstracker.domain.medications.model.toNewUserMedication
 import com.galeria.medicationstracker.domain.medications.repository.MedicationRepository
 import com.galeria.medicationstracker.utils.FirestoreFunctions.FirestoreService.db
 import com.galeria.medicationstracker.utils.toTimestamp
@@ -97,20 +96,20 @@ constructor(
                              }
                          }
                      }*/
-            val intakes =
-                medicationRepository.getTodayIntakes()
-                    .collect { intakesList ->
-                        if (intakesList.isEmpty()) {
-                            //
-                        } else {
-                            _uiState.update {
-                                val currentTakenMedications = intakesList.map { medication ->
-                                    medication.toNewUserMedication()
+            /*    val intakes =
+                    medicationRepository.observeMedicationsForDate(LocalDate.now())
+                        .collect { intakesList ->
+                            if (intakesList.isEmpty()) {
+                                //
+                            } else {
+                                _uiState.update {
+                                    val currentTakenMedications = intakesList.map { medication ->
+                                        medication.toNewUserMedication()
+                                    }
+                                    it.copy(currentTakenMedications = currentTakenMedications)
                                 }
-                                it.copy(currentTakenMedications = currentTakenMedications)
                             }
-                        }
-                    }
+                        }*/
         }
     }
 

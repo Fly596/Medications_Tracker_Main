@@ -1,5 +1,6 @@
 package com.galeria.medicationstracker.data
 
+import com.galeria.medicationstracker.core.database.RoomConverters
 import com.galeria.medicationstracker.core.database.entity.MedicationEntity
 import com.galeria.medicationstracker.core.database.entity.UserEntity
 import com.galeria.medicationstracker.core.firebase.model.MedicationDocument
@@ -61,7 +62,7 @@ fun MedicationDocument.toDomain(): Medication {
         form = runCatching { MedicationForm.valueOf(form) }.getOrDefault(MedicationForm.UNKNOWN),
         startDate = startLocalDate,
         endDate = endLocalDate,
-        daysOfWeek = daysOfWeek,
+        daysOfWeek = RoomConverters().stringToDayOfWeekList(daysOfWeek) ?: emptyList(),
         intakeTime = LocalTime.ofSecondOfDay(intakeTimeInSeconds.toLong())
     )
 }
@@ -82,7 +83,7 @@ fun Medication.toDocument(): MedicationDocument {
         form = form.name,
         startDate = startTimestamp,
         endDate = endTimestamp,
-        daysOfWeek = daysOfWeek,
+        daysOfWeek = RoomConverters().dayOfWeekToString(daysOfWeek) ?: emptyList(),
         intakeTimeInSeconds = intakeTime.toSecondOfDay()
     )
 }

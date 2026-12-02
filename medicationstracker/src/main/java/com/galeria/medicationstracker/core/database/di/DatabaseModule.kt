@@ -5,6 +5,7 @@ import androidx.room.Room
 import com.galeria.medicationstracker.core.database.AppDatabase
 import com.galeria.medicationstracker.core.database.dao.IntakeDao
 import com.galeria.medicationstracker.core.database.dao.MedicationDao
+import com.galeria.medicationstracker.core.database.dao.MoodDao
 import com.galeria.medicationstracker.core.database.dao.UserDao
 import dagger.Module
 import dagger.Provides
@@ -45,4 +46,9 @@ object DatabaseModule {
     fun providesIntakeDao(
         database: AppDatabase,
     ): IntakeDao = database.intakeDao()
+
+    @Provides
+    fun providesMoodDao(
+        database: AppDatabase,
+    ): MoodDao = database.moodDao()
 }

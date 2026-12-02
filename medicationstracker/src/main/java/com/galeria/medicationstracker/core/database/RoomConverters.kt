@@ -40,6 +40,16 @@ class RoomConverters {
         }
 
     @TypeConverter
+    fun stringToDayOfWeekList(value: List<String>?): List<DayOfWeek>? =
+        value?.map {
+            runCatching { DayOfWeek.valueOf(it) }.getOrDefault(DayOfWeek.MONDAY)
+        }
+
+    @TypeConverter
+    fun dayOfWeekToString(value: List<DayOfWeek>?): List<String>? =
+        value?.map { it.name }
+
+    @TypeConverter
     fun fromStringList(value: List<String>?): String? =
         value?.let { Json.encodeToString(it) }
 

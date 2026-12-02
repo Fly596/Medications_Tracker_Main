@@ -3,6 +3,7 @@ package com.galeria.medicationstracker.data.medications
 import com.galeria.medicationstracker.core.database.dao.MedicationDao
 import com.galeria.medicationstracker.data.medications.mapper.toDomain
 import com.galeria.medicationstracker.data.medications.mapper.toEntity
+import com.galeria.medicationstracker.di.IoDispatcher
 import com.galeria.medicationstracker.domain.medications.model.Medication
 import com.galeria.medicationstracker.domain.medications.repository.MedicationNotFoundException
 import com.galeria.medicationstracker.domain.medications.repository.MedicationRepository
@@ -18,7 +19,8 @@ import javax.inject.Inject
 class MedicationRepositoryImpl @Inject constructor(
     private val medicationDao: MedicationDao,
     private val idGenerator: IdGenerator,
-    private val ioDispatcher: CoroutineDispatcher
+    @param:IoDispatcher
+    private val ioDispatcher: CoroutineDispatcher,
 ) : MedicationRepository {
 
     override fun observeMedications(): Flow<List<Medication>> =

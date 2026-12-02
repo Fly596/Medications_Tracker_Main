@@ -2,6 +2,7 @@ package com.galeria.medicationstracker.feature.medications.presentation
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.galeria.medicationstracker.core.database.RoomConverters
 import com.galeria.medicationstracker.data.MedicationForm
 import com.galeria.medicationstracker.data.old.MedicationUnit
 import com.galeria.medicationstracker.domain.medications.model.Medication
@@ -88,7 +89,8 @@ class AddMedicationViewModel @Inject constructor(
             form = parsedForm,
             startDate = DateTimeUtils.timestampToLocalDate(currentState.medStartDate),
             endDate = DateTimeUtils.timestampToLocalDate(currentState.medEndDate),
-            daysOfWeek = currentState.intakeDays,
+            daysOfWeek = RoomConverters().stringToDayOfWeekList(currentState.intakeDays)
+                ?: emptyList(),
             intakeTime = parsedTime,
         )
 

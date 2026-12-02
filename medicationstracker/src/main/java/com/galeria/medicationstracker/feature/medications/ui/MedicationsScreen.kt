@@ -79,6 +79,7 @@ import com.galeria.medicationstracker.data.MedicationForm
 import com.galeria.medicationstracker.domain.medications.model.Medication
 import com.galeria.medicationstracker.feature.medications.presentation.MedicationsViewModel
 import com.galeria.medicationstracker.utils.getTodaysDate
+import java.time.DayOfWeek
 import java.time.LocalTime
 import java.time.format.DateTimeFormatter
 
@@ -512,7 +513,7 @@ fun FlyElevatedCardMedsList(
         form = MedicationForm.TABLET,
         startDate = null,
         endDate = null,
-        daysOfWeek = listOf("Mon", "Wed", "Fri"),
+        daysOfWeek = listOf(DayOfWeek.MONDAY, DayOfWeek.WEDNESDAY, DayOfWeek.FRIDAY),
         intakeTime = LocalTime.of(8, 30)
     )
     MedicationCardItem(
@@ -722,13 +723,13 @@ private fun formatIntakeTime(time: LocalTime?): String {
     }
 }
 
-private fun formatDaysOfWeek(days: List<String>?): String {
+private fun formatDaysOfWeek(days: List<DayOfWeek>?): String {
     if (days.isNullOrEmpty()) return "As needed"
-    if (days.size >= 7 || days.any { it.equals("every day", ignoreCase = true) }) {
+    if (days.size >= 7) {
         return "Every day"
     }
     return days.joinToString(", ") { day ->
-        day.take(3).lowercase()
+        day.name.take(3).lowercase()
             .replaceFirstChar { if (it.isLowerCase()) it.titlecase() else it.toString() }
     }
 }
@@ -751,7 +752,7 @@ fun FlyElevatedCardMedsListPreview() {
                     form = MedicationForm.CAPSULE,
                     startDate = null,
                     endDate = null,
-                    daysOfWeek = listOf("Monday", "Wednesday", "Friday"),
+                    daysOfWeek = listOf(DayOfWeek.MONDAY, DayOfWeek.WEDNESDAY, DayOfWeek.FRIDAY),
                     intakeTime = LocalTime.of(9, 0)
                 ),
                 onViewMed = {},
@@ -767,7 +768,7 @@ fun FlyElevatedCardMedsListPreview() {
                     form = MedicationForm.TABLET,
                     startDate = null,
                     endDate = null,
-                    daysOfWeek = listOf("Every day"),
+                    daysOfWeek = DayOfWeek.entries,
                     intakeTime = LocalTime.of(14, 30)
                 ),
                 onViewMed = {},
@@ -791,7 +792,7 @@ fun MedicationsScreenPreview() {
                     form = MedicationForm.CAPSULE,
                     startDate = null,
                     endDate = null,
-                    daysOfWeek = listOf("Monday", "Wednesday", "Friday"),
+                    daysOfWeek = listOf(DayOfWeek.MONDAY, DayOfWeek.WEDNESDAY, DayOfWeek.FRIDAY),
                     intakeTime = LocalTime.of(9, 0)
                 ),
                 Medication(
@@ -801,7 +802,7 @@ fun MedicationsScreenPreview() {
                     form = MedicationForm.TABLET,
                     startDate = null,
                     endDate = null,
-                    daysOfWeek = listOf("Every day"),
+                    daysOfWeek = DayOfWeek.entries,
                     intakeTime = LocalTime.of(14, 30)
                 )
             )
