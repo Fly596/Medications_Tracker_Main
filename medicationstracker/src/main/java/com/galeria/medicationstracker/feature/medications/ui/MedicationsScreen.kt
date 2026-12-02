@@ -224,7 +224,7 @@ private fun MedicationsTopAppBar(
             Column {
                 Text(
                     text = getTodaysDate().format(DateTimeFormatter.ofPattern("EEEE, MMM d")),
-                    style = typography.bodySmall.copy(
+                    style = typography.bodyMedium.copy(
                         color = MedTrackerTheme.colors.secondaryLabel
                     )
                 )
@@ -256,6 +256,7 @@ private fun MedicationsTopAppBar(
                 onClick = onToggleSearch,
                 modifier = Modifier
                     .clip(CircleShape)
+                    .size(42.dp)
                     .background(MedTrackerTheme.colors.primaryBackground)
             ) {
                 Icon(
@@ -268,7 +269,10 @@ private fun MedicationsTopAppBar(
         windowInsets = WindowInsets(top = 16, bottom = 8),
         colors = TopAppBarDefaults.topAppBarColors(
             containerColor = MedTrackerTheme.colors.secondaryBackground
-        )
+        ),
+        modifier = Modifier
+            .padding(horizontal = 8.dp)
+            .fillMaxWidth()
     )
 }
 
