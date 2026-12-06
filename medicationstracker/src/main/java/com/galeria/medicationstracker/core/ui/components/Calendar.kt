@@ -27,7 +27,7 @@ import androidx.compose.ui.unit.dp
 import com.galeria.medicationstracker.core.ui.theme.MedTrackerTheme
 import com.galeria.medicationstracker.core.ui.theme.MedTrackerTheme.colors
 import com.galeria.medicationstracker.feature.medications.presentation.AddMedicationViewModel
-import com.galeria.medicationstracker.feature.medications.presentation.UpdateMedVM
+import com.galeria.medicationstracker.feature.medications.presentation.UpdateMedicationVM
 import java.time.DayOfWeek
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
@@ -35,12 +35,11 @@ import java.time.temporal.ChronoUnit
 
 @Composable
 fun WeeklyCalendarView(modifier: Modifier = Modifier) {
-
     // Get today's date.
     val currentDate = LocalDate.now()
     val dateFormatter = DateTimeFormatter.ofPattern("dd")
     val dayOfWeekFormatter =
-        DateTimeFormatter.ofPattern("EE") // Add day of week formatter
+            DateTimeFormatter.ofPattern("EE") // Add day of week formatter
 
     LazyRow(
         modifier = modifier.fillMaxWidth(),
@@ -65,7 +64,6 @@ fun WeeklyCalendarView(modifier: Modifier = Modifier) {
 
 @Composable
 fun CalendarDayItem(dayOfWeek: String, date: String, isSelected: Boolean) {
-
     // Style for selected and unselected days
     val backgroundColor = if (isSelected) {
         colors.primaryBackground
@@ -105,7 +103,7 @@ fun CalendarDayItem(dayOfWeek: String, date: String, isSelected: Boolean) {
 @Composable
 fun DayOfWeekSelector(
     viewModel: AddMedicationViewModel? = null,
-    viewModelUpd: UpdateMedVM? = null,
+    viewModelUpd: UpdateMedicationVM? = null,
 ) {
     val daysOfWeek = DayOfWeek.entries
     val selectedDays = remember { mutableStateListOf<String>() }
@@ -153,9 +151,9 @@ fun DayItem(
     onClick: () -> Unit
 ) {
     val backgroundColor =
-        if (isSelected) colors.sysBlack else colors.primaryBackground
+            if (isSelected) colors.sysBlack else colors.primaryBackground
     val textColor =
-        if (isSelected) colors.sysWhite else colors.primaryLabel
+            if (isSelected) colors.sysWhite else colors.primaryLabel
 
     Box(
         modifier = Modifier
@@ -195,6 +193,5 @@ fun DayItemSelectedPreview() {
                     onClick = { }
                   ) */
         }
-
     }
 }

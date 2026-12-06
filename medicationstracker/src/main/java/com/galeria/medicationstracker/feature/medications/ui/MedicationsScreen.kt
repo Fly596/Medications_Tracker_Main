@@ -99,7 +99,7 @@ fun MedicationsScreen(
         onViewClick = onViewClick,
         onEditClick = onEditClick,
         onRemoveMedClick = { id ->
-            medicationsViewModel.deleteMedicationFromFirestore(id)
+            medicationsViewModel.deleteMedication(id)
         }
     )
 }
@@ -115,7 +115,6 @@ fun MedicationsScreenContent(
 ) {
     var searchQuery by remember { mutableStateOf("") }
     var isSearchVisible by remember { mutableStateOf(false) }
-
     val filteredMedications = remember(medications, searchQuery) {
         if (searchQuery.isBlank()) {
             medications
@@ -182,7 +181,6 @@ fun MedicationsScreenContent(
                     onClearQuery = { searchQuery = "" }
                 )
             }
-
             // Medications List or Empty State
             if (filteredMedications.isEmpty()) {
                 MedicationsEmptyState(
@@ -372,7 +370,6 @@ fun MedicationCardItem(
                         modifier = Modifier.size(28.dp)
                     )
                 }
-
                 // Name & Dosage / Form Tag
                 Column(
                     modifier = Modifier.weight(1f),
@@ -404,7 +401,6 @@ fun MedicationCardItem(
                         )
                     }
                 }
-
                 // Chevron icon indicating clickability
                 Icon(
                     imageVector = Icons.Outlined.ChevronRight,
@@ -413,7 +409,6 @@ fun MedicationCardItem(
                     modifier = Modifier.size(24.dp)
                 )
             }
-
             // Divider Line
             Box(
                 modifier = Modifier
@@ -421,7 +416,6 @@ fun MedicationCardItem(
                     .height(1.dp)
                     .background(MedTrackerTheme.colors.separator.copy(alpha = 0.3f))
             )
-
             // Info Chips: Time & Frequency
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -437,7 +431,6 @@ fun MedicationCardItem(
                     label = formatDaysOfWeek(medication.daysOfWeek)
                 )
             }
-
             // Action Buttons (Edit & Delete)
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -470,7 +463,6 @@ fun MedicationCardItem(
                 }
 
                 Spacer(modifier = Modifier.width(8.dp))
-
                 // Delete Button
                 Surface(
                     onClick = onRemoveMedClick,

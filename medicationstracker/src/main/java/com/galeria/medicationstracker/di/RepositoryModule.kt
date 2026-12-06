@@ -2,7 +2,6 @@ package com.galeria.medicationstracker.di
 
 import com.galeria.medicationstracker.core.domain.repository.IntakeRepository
 import com.galeria.medicationstracker.core.domain.repository.IntakeRepositoryImpl
-import com.galeria.medicationstracker.core.domain.repository._AuthRepository
 import com.galeria.medicationstracker.core.domain.repository._UserRepository
 import com.galeria.medicationstracker.core.firebase.datasource.AuthDataSource
 import com.galeria.medicationstracker.core.firebase.datasource.AuthDataSourceImpl
@@ -12,10 +11,10 @@ import com.galeria.medicationstracker.core.firebase.datasource.UserDataSource
 import com.galeria.medicationstracker.core.firebase.datasource.UserDataSourceImpl
 import com.galeria.medicationstracker.data.AuthRepository
 import com.galeria.medicationstracker.data.AuthRepositoryImpl
+import com.galeria.medicationstracker.data.FirestoreMedicationRepository
+import com.galeria.medicationstracker.data.FirestoreMedicationRepositoryImpl
 import com.galeria.medicationstracker.data.NewIntakeRepository
 import com.galeria.medicationstracker.data.NewIntakeRepositoryImpl
-import com.galeria.medicationstracker.data.NewMedicationRepository
-import com.galeria.medicationstracker.data.NewMedicationRepositoryImpl
 import com.galeria.medicationstracker.data.NewMoodRepository
 import com.galeria.medicationstracker.data.NewMoodRepositoryImpl
 import com.galeria.medicationstracker.data.NewNoteRepository
@@ -25,6 +24,7 @@ import com.galeria.medicationstracker.data.NewUserRepositoryImpl
 import com.galeria.medicationstracker.data.auth._AuthRepositoryImpl
 import com.galeria.medicationstracker.data.medications.MedicationRepositoryImpl
 import com.galeria.medicationstracker.data.profile._UserRepositoryImpl
+import com.galeria.medicationstracker.domain.auth.repository._AuthRepository
 import com.galeria.medicationstracker.domain.medications.repository.MedicationRepository
 import dagger.Binds
 import dagger.Module
@@ -47,8 +47,8 @@ abstract class NewRepositoryModule {
 
     @Binds
     abstract fun bindNewMedicationRepository(
-        impl: NewMedicationRepositoryImpl
-    ): NewMedicationRepository
+        impl: FirestoreMedicationRepositoryImpl
+    ): FirestoreMedicationRepository
 
     @Binds
     abstract fun bindNewUserRepository(impl: NewUserRepositoryImpl): NewUserRepository

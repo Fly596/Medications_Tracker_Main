@@ -1,5 +1,6 @@
-package com.galeria.medicationstracker.data
+package com.galeria.medicationstracker.data.auth
 
+import com.galeria.medicationstracker.domain.auth.repository.AuthRepository
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.FirebaseAuthInvalidCredentialsException
 import com.google.firebase.auth.FirebaseAuthInvalidUserException
@@ -8,19 +9,6 @@ import javax.inject.Inject
 import javax.inject.Singleton
 import kotlin.coroutines.resume
 import kotlin.coroutines.suspendCoroutine
-
-interface AuthRepository {
-
-    suspend fun signIn(email: String, password: String): Result<Unit>
-
-    suspend fun signUp(email: String, password: String): Result<Unit>
-
-    suspend fun resetPassword(email: String): Result<Unit>
-
-    suspend fun getUserId(): Result<String?>
-
-    suspend fun getUserEmail(): Result<String?>
-}
 
 @Singleton
 class AuthRepositoryImpl @Inject constructor(private val auth: FirebaseAuth) : AuthRepository {

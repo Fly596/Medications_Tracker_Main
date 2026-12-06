@@ -2,9 +2,9 @@ package com.galeria.medicationstracker.feature.auth.presentation
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.galeria.medicationstracker.data.AuthRepository
 import com.galeria.medicationstracker.data.NewUser
 import com.galeria.medicationstracker.data.NewUserRepository
+import com.galeria.medicationstracker.domain.auth.repository.AuthRepository
 import com.galeria.medicationstracker.utils.toTimestamp
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Dispatchers
@@ -60,7 +60,6 @@ constructor(
     fun onRegisterClick() {
         viewModelScope.launch {
             _uiState.update { it.copy(isLoading = true, generalError = null) }
-
             // 1. Вызов репозитория с передачей введенных данных.
             val result = withContext(Dispatchers.IO) {
                 repository.signUp(
@@ -76,12 +75,12 @@ constructor(
 
                     _uiState.update { it.copy(isLoading = false) }
                     val user: NewUser =
-                        NewUser(
-                            id = newUserId.getOrNull().toString(),
-                            name = _uiState.value.name,
-                            email = _uiState.value.email,
-                            dateOfBirth = birthDateTimestamp,
-                        )
+                            NewUser(
+                                id = newUserId.getOrNull().toString(),
+                                name = _uiState.value.name,
+                                email = _uiState.value.email,
+                                dateOfBirth = birthDateTimestamp,
+                            )
                     userRepo.addUser(user)
                 },
                 onFailure = { exception ->

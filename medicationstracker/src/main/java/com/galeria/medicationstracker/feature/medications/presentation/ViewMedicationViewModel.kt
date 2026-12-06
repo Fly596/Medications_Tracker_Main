@@ -5,8 +5,6 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.navigation.toRoute
-import com.galeria.medicationstracker.data.AuthRepository
-import com.galeria.medicationstracker.data.NewMedicationRepository
 import com.galeria.medicationstracker.data.NewUserIntake
 import com.galeria.medicationstracker.domain.medications.model.Medication
 import com.galeria.medicationstracker.domain.medications.repository.MedicationRepository
@@ -26,12 +24,10 @@ data class MedicationInfoUiState(
 )
 
 @HiltViewModel
-class MedicationInfoViewModel
+class ViewMedicationViewModel
 @Inject
 constructor(
-    private val newMedicationRepository: NewMedicationRepository,
     private val medicationRepository: MedicationRepository,
-    private val authRepository: AuthRepository,
     savedStateHandle: SavedStateHandle,
 ) : ViewModel() {
 
@@ -41,11 +37,10 @@ constructor(
     init {
         viewModelScope.launch {
             try {
-                val uid = authRepository.getUserId().getOrNull()
                 val medId = savedStateHandle.get<String>("medicationId")
                     ?: runCatching { savedStateHandle.toRoute<NavRoute.ViewMedication>().medicationId }.getOrNull()
-                if (uid != null && medId != null) {
-                    getMedDetails(medId, uid)
+                if (medId != null) {
+                    getMedDetails(medId)
                 }
             } catch (e: Exception) {
                 Log.e("checkIntake", "Error fetching intake data", e)
@@ -56,17 +51,14 @@ constructor(
     fun loadMedicationDetails(medId: String) {
         viewModelScope.launch {
             try {
-                val uid = authRepository.getUserId().getOrNull()
-                if (uid != null) {
-                    getMedDetails(medId, uid)
-                }
+                getMedDetails(medId)
             } catch (e: Exception) {
                 Log.e("checkIntake", "Error fetching intake data", e)
             }
         }
     }
 
-    private fun getMedDetails(medId: String? = null, uid: String? = null) {
+    private fun getMedDetails(medId: String? = null) {
         viewModelScope.launch {
             try {
                 val result = medicationRepository.getMedication(

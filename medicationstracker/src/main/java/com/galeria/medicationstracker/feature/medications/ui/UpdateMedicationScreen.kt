@@ -41,7 +41,7 @@ import com.galeria.medicationstracker.core.ui.components.MyTextField
 import com.galeria.medicationstracker.core.ui.theme.MedTrackerTheme
 import com.galeria.medicationstracker.core.ui.theme.MedTrackerTheme.typography
 import com.galeria.medicationstracker.data.MedicationForm
-import com.galeria.medicationstracker.feature.medications.presentation.UpdateMedVM
+import com.galeria.medicationstracker.feature.medications.presentation.UpdateMedicationVM
 import com.galeria.medicationstracker.utils.convertMillisToDate
 import com.galeria.medicationstracker.utils.formatDateStringToTimestampMMMMddyyyy
 import com.google.firebase.Timestamp
@@ -50,10 +50,10 @@ import java.time.format.DateTimeFormatter
 import java.util.Calendar
 
 @Composable
-fun UpdateMedScreen(
+fun UpdateMedicationScreen(
     medicationId: String,
     modifier: Modifier = Modifier,
-    viewModel: UpdateMedVM = hiltViewModel(),
+    viewModel: UpdateMedicationVM = hiltViewModel(),
     onBack: () -> Unit = {},
 ) {
     // LaunchedEffect(passedMedId) { viewModel.fetchSelectedMedication(passedMedId) }
@@ -87,10 +87,10 @@ fun UpdateMedScreen(
             ) { */
             LazyColumn(
                 modifier =
-                    modifier
-                        .fillMaxWidth()
-                        .padding(innerPadding)
-                        .padding(horizontal = 16.dp),
+                        modifier
+                            .fillMaxWidth()
+                            .padding(innerPadding)
+                            .padding(horizontal = 16.dp),
                 verticalArrangement = Arrangement.spacedBy(16.dp),
             ) {
                 // Name input.
@@ -203,8 +203,8 @@ fun UpdateMedScreen(
 
                     MyTextField(
                         value =
-                            state.value.dosage
-                                .toString(), // Assuming you have a medStrength state property
+                                state.value.dosage
+                                    .toString(), // Assuming you have a medStrength state property
                         onValueChange = {
                             if (it.isEmpty()) {
                                 viewModel.updateStrength(0f)
@@ -311,14 +311,18 @@ fun DatePicker(
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun NewIntakeTimePicker(onConfirm: () -> Unit, onDismiss: () -> Unit, viewModel: UpdateMedVM) {
+fun NewIntakeTimePicker(
+    onConfirm: () -> Unit,
+    onDismiss: () -> Unit,
+    viewModel: UpdateMedicationVM
+) {
     val currentTime = Calendar.getInstance()
     val timePickerState =
-        rememberTimePickerState(
-            initialHour = currentTime.get(Calendar.HOUR_OF_DAY),
-            initialMinute = currentTime.get(Calendar.MINUTE),
-            is24Hour = false,
-        )
+            rememberTimePickerState(
+                initialHour = currentTime.get(Calendar.HOUR_OF_DAY),
+                initialMinute = currentTime.get(Calendar.MINUTE),
+                is24Hour = false,
+            )
     val time = LocalTime.of(timePickerState.hour, timePickerState.minute)
     val dtf = DateTimeFormatter.ofPattern("HH:mm")
 

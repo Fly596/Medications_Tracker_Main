@@ -3,7 +3,7 @@ package com.galeria.medicationstracker.feature.auth.presentation
 import android.util.Patterns
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.galeria.medicationstracker.data.AuthRepository
+import com.galeria.medicationstracker.domain.auth.repository.AuthRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -46,7 +46,6 @@ class LoginViewModel
     val uiState = _uiState.asStateFlow()
 
     fun onLoginClick() {
-
         val email = _uiState.value.email
         val password = _uiState.value.password
 
@@ -60,7 +59,6 @@ class LoginViewModel
                 .onSuccess {
                     _effectChannel.send(LoginUiEvent.NavigateToHome)
                     _uiState.update { it.copy(isLoading = false) }
-
                 }
                 .onFailure { exception ->
                     _effectChannel.send(

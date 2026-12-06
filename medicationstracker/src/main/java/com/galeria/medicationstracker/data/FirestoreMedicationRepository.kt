@@ -12,7 +12,7 @@ import java.time.LocalDate
 import javax.inject.Inject
 import javax.inject.Singleton
 
-interface NewMedicationRepository {
+interface FirestoreMedicationRepository {
 
     fun observeUserMedications(userId: String): Flow<List<NewUserMedication>>
 
@@ -28,8 +28,8 @@ interface NewMedicationRepository {
 }
 
 @Singleton
-class NewMedicationRepositoryImpl @Inject constructor(private val firestore: FirebaseFirestore) :
-    NewMedicationRepository {
+class FirestoreMedicationRepositoryImpl @Inject constructor(private val firestore: FirebaseFirestore) :
+    FirestoreMedicationRepository {
 
     companion object {
 
@@ -38,24 +38,25 @@ class NewMedicationRepositoryImpl @Inject constructor(private val firestore: Fir
     }
 
     override fun observeUserMedications(userId: String): Flow<List<NewUserMedication>> =
-        callbackFlow {
-            val listenerRegistration =
-                firestore
-                    .collection(USERS_COLLECTION)
-                    .document(userId)
-                    .collection(MEDICATIONS_SUBCOLLECTION)
-                    .addSnapshotListener { snapshot, error ->
-                        if (error != null) {
-                            close(error)
-                            return@addSnapshotListener
-                        }
-                        if (snapshot != null) {
-                            val medications = snapshot.toObjects(NewUserMedication::class.java)
-                            trySend(medications).isSuccess
-                        }
-                    }
-            awaitClose { listenerRegistration.remove() }
-        }
+            callbackFlow {
+                val listenerRegistration =
+                        firestore
+                            .collection(USERS_COLLECTION)
+                            .document(userId)
+                            .collection(MEDICATIONS_SUBCOLLECTION)
+                            .addSnapshotListener { snapshot, error ->
+                                if (error != null) {
+                                    close(error)
+                                    return@addSnapshotListener
+                                }
+                                if (snapshot != null) {
+                                    val medications =
+                                            snapshot.toObjects(NewUserMedication::class.java)
+                                    trySend(medications).isSuccess
+                                }
+                            }
+                awaitClose { listenerRegistration.remove() }
+            }
 
     override suspend fun getMedication(
         userId: String,
@@ -63,13 +64,13 @@ class NewMedicationRepositoryImpl @Inject constructor(private val firestore: Fir
     ): Result<NewUserMedication> {
         return try {
             val documentSnapshot =
-                firestore
-                    .collection(USERS_COLLECTION)
-                    .document(userId)
-                    .collection(MEDICATIONS_SUBCOLLECTION)
-                    .document(medicationId)
-                    .get()
-                    .await()
+                    firestore
+                        .collection(USERS_COLLECTION)
+                        .document(userId)
+                        .collection(MEDICATIONS_SUBCOLLECTION)
+                        .document(medicationId)
+                        .get()
+                        .await()
             if (documentSnapshot.exists()) {
                 val medication = documentSnapshot.toObject(NewUserMedication::class.java)
                 if (medication != null) {
@@ -97,12 +98,12 @@ class NewMedicationRepositoryImpl @Inject constructor(private val firestore: Fir
 
         return try {
             val documentRef =
-                firestore
-                    .collection(USERS_COLLECTION)
-                    .document(userId)
-                    .collection(MEDICATIONS_SUBCOLLECTION)
-                    .add(dataToSave)
-                    .await()
+                    firestore
+                        .collection(USERS_COLLECTION)
+                        .document(userId)
+                        .collection(MEDICATIONS_SUBCOLLECTION)
+                        .add(dataToSave)
+                        .await()
             Result.success(documentRef.id)
         } catch (e: Exception) {
             Result.failure(e)
@@ -158,22 +159,22 @@ class NewMedicationRepositoryImpl @Inject constructor(private val firestore: Fir
         val todayEnd = LocalDate.now().plusDays(1).atStartOfDay().toTimestamp()
         val todayWeekDay = formatTimestampToWeekday(Timestamp.now()).uppercase()
         val listenerRegistration =
-            firestore
-                .collection(USERS_COLLECTION)
-                .document(userId)
-                .collection(MEDICATIONS_SUBCOLLECTION)
-                .whereGreaterThanOrEqualTo("endDate", todayEnd)
-                .whereArrayContains("daysOfWeek", todayWeekDay)
-                .addSnapshotListener { snapshot, error ->
-                    if (error != null) {
-                        close(error)
-                        return@addSnapshotListener
+                firestore
+                    .collection(USERS_COLLECTION)
+                    .document(userId)
+                    .collection(MEDICATIONS_SUBCOLLECTION)
+                    .whereGreaterThanOrEqualTo("endDate", todayEnd)
+                    .whereArrayContains("daysOfWeek", todayWeekDay)
+                    .addSnapshotListener { snapshot, error ->
+                        if (error != null) {
+                            close(error)
+                            return@addSnapshotListener
+                        }
+                        if (snapshot != null) {
+                            val medications = snapshot.toObjects(NewUserMedication::class.java)
+                            trySend(medications).isSuccess
+                        }
                     }
-                    if (snapshot != null) {
-                        val medications = snapshot.toObjects(NewUserMedication::class.java)
-                        trySend(medications).isSuccess
-                    }
-                }
         awaitClose { listenerRegistration.remove() }
     }
 }

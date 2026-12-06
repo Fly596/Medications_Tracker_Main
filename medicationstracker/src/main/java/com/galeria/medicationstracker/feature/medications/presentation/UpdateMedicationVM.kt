@@ -5,10 +5,10 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.navigation.toRoute
-import com.galeria.medicationstracker.data.AuthRepository
+import com.galeria.medicationstracker.data.FirestoreMedicationRepository
 import com.galeria.medicationstracker.data.MedicationForm
-import com.galeria.medicationstracker.data.NewMedicationRepository
 import com.galeria.medicationstracker.data.NewUserMedication
+import com.galeria.medicationstracker.domain.medications.repository.MedicationRepository
 import com.galeria.medicationstracker.navigation.NavRoute
 import com.galeria.medicationstracker.utils.FirestoreFunctions.FirestoreService
 import com.google.firebase.Timestamp
@@ -33,11 +33,11 @@ data class UpdateMedUiState(
 )
 
 @HiltViewModel
-class UpdateMedVM
+class UpdateMedicationVM
 @Inject
 constructor(
-    private val repository: NewMedicationRepository,
-    private val authRepository: AuthRepository,
+    private val firestoreMedicationRepository: FirestoreMedicationRepository,
+    private val medicationRepository: MedicationRepository,
     savedStateHandle: SavedStateHandle,
 ) : ViewModel() {
 
@@ -62,16 +62,16 @@ constructor(
 
     fun deleteMedicationFromFirestore(medId: String) {
         viewModelScope.launch {
-            repository.deleteMedication(currentUserId.toString(), medId)
+            firestoreMedicationRepository.deleteMedication(currentUserId.toString(), medId)
         }
     }
 
     private fun fetchSelectedMedication(medId: String) {
         viewModelScope.launch {
-            val drug = repository.getMedication(currentUserId.toString(), medId)
+            val drug = firestoreMedicationRepository.getMedication(currentUserId.toString(), medId)
             if (drug.isSuccess) {
                 _uiState.value =
-                    _uiState.value.copy(medication = drug.getOrNull())
+                        _uiState.value.copy(medication = drug.getOrNull())
             }
         }
     }
@@ -113,9 +113,9 @@ constructor(
 
     fun updateSelectedDays(input: List<String>) {
         _uiState.value =
-            _uiState.value.copy(
-                selectedDays = _uiState.value.selectedDays + input
-            )
+                _uiState.value.copy(
+                    selectedDays = _uiState.value.selectedDays + input
+                )
     }
 
     fun updateMedName(input: String) {
@@ -128,7 +128,7 @@ constructor(
 
     fun updateStartDate(date: Timestamp?) {
         _uiState.value =
-            _uiState.value.copy(startDate = date ?: Timestamp.now())
+                _uiState.value.copy(startDate = date ?: Timestamp.now())
     }
 
     fun updateIntakeTime(time: String) {

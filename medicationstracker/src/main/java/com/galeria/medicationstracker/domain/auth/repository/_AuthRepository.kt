@@ -1,13 +1,11 @@
-package com.galeria.medicationstracker.core.domain.repository
+package com.galeria.medicationstracker.domain.auth.repository
 
 import com.galeria.medicationstracker.domain.auth.model.User
 import java.time.LocalDate
 
 interface _AuthRepository {
-
     // Наблюдение за состоянием аутентификации (null — не залогинен)
     // val authStateFlow: Flow<User?>
-
     // Вход по логину и паролю.
     suspend fun signIn(email: String, pass: String): Result<User>
 

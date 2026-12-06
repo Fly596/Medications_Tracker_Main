@@ -20,10 +20,10 @@ import com.galeria.medicationstracker.feature.auth.ui.ResetPasswordScreen
 import com.galeria.medicationstracker.feature.auth.ui.SignupScreen
 import com.galeria.medicationstracker.feature.medications.ui.AddMedicationScreen
 import com.galeria.medicationstracker.feature.medications.ui.DailyMedsScreen
-import com.galeria.medicationstracker.feature.medications.ui.MedicationInfoScreen
 import com.galeria.medicationstracker.feature.medications.ui.MedicationsScreen
 import com.galeria.medicationstracker.feature.medications.ui.MoodTrackerScreen
-import com.galeria.medicationstracker.feature.medications.ui.UpdateMedScreen
+import com.galeria.medicationstracker.feature.medications.ui.UpdateMedicationScreen
+import com.galeria.medicationstracker.feature.medications.ui.ViewMedicationScreen
 import com.galeria.medicationstracker.feature.profile.ui.NewNoteScreen
 import com.galeria.medicationstracker.feature.profile.ui.ProfileDetailsScreen
 import com.galeria.medicationstracker.feature.profile.ui.ProfileScreen
@@ -32,7 +32,6 @@ import com.galeria.medicationstracker.feature.profile.ui.ProfileScreen
 fun MainNavHost(modifier: Modifier = Modifier) {
     val navigationState = NavRoute.TodayMedications.navigationState()
     val navigator = remember { AppNavigator(navigationState) }
-
     // 1. Достаем текущий роут из вершины стэка
     val currentRoute = navigationState.stacksInUse.lastOrNull() as? NavRoute
     val isBottomBarVisible = currentRoute?.shouldShowBottomBar == true
@@ -107,7 +106,6 @@ fun MainNavHost(modifier: Modifier = Modifier) {
                             ResetPasswordScreen(navigateHome = { navigator.popBack() })
                         }
                     }
-
                     // 2. Home page.
                     is NavRoute.TodayMedications -> {
                         NavEntry(key) {
@@ -121,10 +119,8 @@ fun MainNavHost(modifier: Modifier = Modifier) {
                     is NavRoute.MoodCheck -> {
                         NavEntry(key) {
                             MoodTrackerScreen(onBackClick = { navigator.popBack() })
-
                         }
                     }
-
                     // 3. Взаимодействие с лекарствами.
                     is NavRoute.MedicationsList -> {
                         NavEntry(key) {
@@ -152,7 +148,7 @@ fun MainNavHost(modifier: Modifier = Modifier) {
 
                     is NavRoute.ViewMedication -> {
                         NavEntry(key) {
-                            MedicationInfoScreen(
+                            ViewMedicationScreen(
                                 medicationId = key.medicationId,
                                 onNavigateToMedsList = { navigator.popBack() }
                             )
@@ -161,7 +157,7 @@ fun MainNavHost(modifier: Modifier = Modifier) {
 
                     is NavRoute.UpdateMedication -> {
                         NavEntry(key) {
-                            UpdateMedScreen(
+                            UpdateMedicationScreen(
                                 medicationId = key.medicationId,
                             )
                         }

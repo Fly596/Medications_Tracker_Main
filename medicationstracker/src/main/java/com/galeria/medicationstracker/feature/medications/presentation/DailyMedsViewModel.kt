@@ -3,11 +3,11 @@ package com.galeria.medicationstracker.feature.medications.presentation
 import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.galeria.medicationstracker.data.AuthRepository
+import com.galeria.medicationstracker.data.FirestoreMedicationRepository
 import com.galeria.medicationstracker.data.NewIntakeRepository
-import com.galeria.medicationstracker.data.NewMedicationRepository
 import com.galeria.medicationstracker.data.NewUserIntake
 import com.galeria.medicationstracker.data.NewUserMedication
+import com.galeria.medicationstracker.domain.auth.repository.AuthRepository
 import com.galeria.medicationstracker.domain.medications.model.IntakeStatus
 import com.galeria.medicationstracker.domain.medications.repository.MedicationRepository
 import com.galeria.medicationstracker.utils.FirestoreFunctions.FirestoreService.db
@@ -43,7 +43,7 @@ class DailyMedsViewModel
 @Inject
 constructor(
     private val newIntakeRepository: NewIntakeRepository,
-    private val newMedicationRepository: NewMedicationRepository,
+    private val firestoreMedicationRepository: FirestoreMedicationRepository,
     private val medicationRepository: MedicationRepository,
     private val authRepository: AuthRepository,
 ) : ViewModel() {
@@ -52,10 +52,10 @@ constructor(
     val uiState = _uiState.asStateFlow()
     private val _intakeInputState = MutableStateFlow(AddIntakeUiState())
     val intakeInputState = _intakeInputState.asStateFlow()
+
     // private val _currentUserId = MutableStateFlow<String?>(null)
     // val currentUserId = _currentUserId.asStateFlow()
     // private lateinit var currentUserId: String
-
     init {
         viewModelScope.launch {
             _uiState.update { it.copy(isLoading = true) }
@@ -76,7 +76,6 @@ constructor(
                 }
             }
             _uiState.update { it.copy(isLoading = false) }
-
         }
     }
 
@@ -137,7 +136,6 @@ constructor(
             newIntakeRepository.addUserIntake(uid.toString(), intake)
         }
     }*/
-
     fun addNewIntake(
         intakeTime: Timestamp = Timestamp.now(),
         medication: NewUserMedication = NewUserMedication(),
@@ -146,13 +144,13 @@ constructor(
         viewModelScope.launch {
             val uid = authRepository.getUserId().getOrThrow()
             val intake: NewUserIntake =
-                NewUserIntake(
-                    userId = uid.toString(),
-                    medicationId = medication.id,
-                    status = status.name,
-                    presetTime = medication.intakeTime,
-                    timestamp = intakeTime
-                )
+                    NewUserIntake(
+                        userId = uid.toString(),
+                        medicationId = medication.id,
+                        status = status.name,
+                        presetTime = medication.intakeTime,
+                        timestamp = intakeTime
+                    )
             newIntakeRepository.addUserIntake(uid.toString(), intake)
         }
     }
@@ -162,20 +160,19 @@ constructor(
     // ! перегести в репо.
     suspend fun fetchIntakeStatus(medication: NewUserMedication): Int {
         val uid = authRepository.getUserId().getOrThrow()
-
         val todayStart = LocalDate.now().atStartOfDay().toTimestamp()
         val todayEnd = LocalDate.now().plusDays(1).atStartOfDay().toTimestamp()
         return try {
             val querySnapshot =
-                db.collection("User")
-                    .document(uid.toString())
-                    .collection("intakes")
-                    .whereEqualTo("medicationId", medication.id)
-                    .whereGreaterThanOrEqualTo("timestamp", todayStart)
-                    .whereLessThan("timestamp", todayEnd)
-                    .limit(1)
-                    .get(Source.SERVER)
-                    .await()
+                    db.collection("User")
+                        .document(uid.toString())
+                        .collection("intakes")
+                        .whereEqualTo("medicationId", medication.id)
+                        .whereGreaterThanOrEqualTo("timestamp", todayStart)
+                        .whereLessThan("timestamp", todayEnd)
+                        .limit(1)
+                        .get(Source.SERVER)
+                        .await()
 
             if (!querySnapshot.isEmpty) {
                 if (

@@ -33,17 +33,17 @@ import com.galeria.medicationstracker.core.ui.components.FlyTonalButton
 import com.galeria.medicationstracker.core.ui.theme.MedTrackerTheme
 import com.galeria.medicationstracker.core.ui.theme.MedTrackerTheme.typography
 import com.galeria.medicationstracker.domain.medications.model.Medication
-import com.galeria.medicationstracker.feature.medications.presentation.MedicationInfoViewModel
+import com.galeria.medicationstracker.feature.medications.presentation.ViewMedicationViewModel
 import com.galeria.medicationstracker.utils.getTodaysDate
 import java.time.format.DateTimeFormatter
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun MedicationInfoScreen(
+fun ViewMedicationScreen(
     modifier: Modifier = Modifier,
     medicationId: String = "",
     onNavigateToMedsList: () -> Unit = {},
-    viewModel: MedicationInfoViewModel = hiltViewModel(),
+    viewModel: ViewMedicationViewModel = hiltViewModel(),
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
 
@@ -55,7 +55,6 @@ fun MedicationInfoScreen(
 
     MedTrackerTheme {
         Scaffold(
-
             modifier = modifier.fillMaxSize(),
             containerColor = MedTrackerTheme.colors.secondaryBackground,
             topBar = {
@@ -84,10 +83,10 @@ fun MedicationInfoScreen(
                         }
                     },
                     windowInsets =
-                        WindowInsets(
-                            top = 0,
-                            bottom = 0,
-                        ),
+                            WindowInsets(
+                                top = 0,
+                                bottom = 0,
+                            ),
                     colors = TopAppBarDefaults.centerAlignedTopAppBarColors(
                         containerColor = MedTrackerTheme.colors.secondaryBackground,
                         navigationIconContentColor = MedTrackerTheme.colors.primaryLabel,
@@ -98,10 +97,10 @@ fun MedicationInfoScreen(
         ) { innerPadding ->
             Column(
                 modifier =
-                    Modifier
-                        .fillMaxWidth()
-                        .padding(innerPadding)
-                        .padding(horizontal = 16.dp),
+                        Modifier
+                            .fillMaxWidth()
+                            .padding(innerPadding)
+                            .padding(horizontal = 16.dp),
                 verticalArrangement = Arrangement.spacedBy(16.dp),
             ) {
                 // имя и дни приема.
