@@ -3,10 +3,11 @@ package com.galeria.medicationstracker.feature.medications.presentation
 import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.galeria.medicationstracker.data.FirestoreMedicationRepository
+import com.galeria.medicationstracker.core.domain.repository.IntakeRepository
 import com.galeria.medicationstracker.data.NewIntakeRepository
 import com.galeria.medicationstracker.data.NewUserIntake
 import com.galeria.medicationstracker.domain.auth.repository.AuthRepository
+import com.galeria.medicationstracker.domain.medications.model.Intake
 import com.galeria.medicationstracker.domain.medications.model.IntakeStatus
 import com.galeria.medicationstracker.domain.medications.model.Medication
 import com.galeria.medicationstracker.domain.medications.repository.MedicationRepository
@@ -22,6 +23,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.tasks.await
 import java.time.LocalDate
 import java.time.LocalTime
+import java.util.UUID
 import javax.inject.Inject
 
 data class DailyMedsUiStateV2(
@@ -40,9 +42,9 @@ data class AddIntakeUiStateV2(
 @HiltViewModel
 class DailyMedsViewModelV2 @Inject constructor(
     private val newIntakeRepository: NewIntakeRepository,
-    private val firestoreMedicationRepository: FirestoreMedicationRepository,
     private val medicationRepository: MedicationRepository,
     private val authRepository: AuthRepository,
+    private val intakeRepository: IntakeRepository
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(DailyMedsUiStateV2())
@@ -86,7 +88,17 @@ class DailyMedsViewModelV2 @Inject constructor(
         status: IntakeStatus,
     ) {
         viewModelScope.launch {
-            val uid = authRepository.getUserId().getOrThrow()
+            val newIntake = Intake(
+                id = UUID.randomUUID().toString(),
+                medicationId = medication.id,
+                status = status,
+                presetTime = medication.intakeTime.toString(),
+                intakeTime = intakeTime.toInstant(),
+            )
+
+            intakeRepository.addIntake(newIntake)
+
+            /*val uid = authRepository.getUserId().getOrThrow()
             val intake = NewUserIntake(
                 userId = uid.toString(),
                 medicationId = medication.id,
@@ -94,7 +106,7 @@ class DailyMedsViewModelV2 @Inject constructor(
                 presetTime = medication.intakeTime.toString(),
                 timestamp = intakeTime
             )
-            newIntakeRepository.addUserIntake(uid.toString(), intake)
+            newIntakeRepository.addUserIntake(uid.toString(), intake)*/
         }
     }
 
