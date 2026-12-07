@@ -3,9 +3,14 @@ package com.galeria.medicationstracker.core.ui.theme
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.shape.ZeroCornerSize
+import androidx.compose.material3.ColorScheme
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Typography
+import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.Immutable
+import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.TextStyle
@@ -77,6 +82,27 @@ data class MedTrackerColors(
     val sysTransparent: Color,
 )
 
+fun MedTrackerColors.toMaterialColorScheme(): ColorScheme = lightColorScheme(
+    primary = primary500,
+    primaryContainer = primary400,
+    secondary = secondary500,
+    secondaryContainer = secondary400,
+    tertiary = tertiaryFill,
+    background = primaryBackground,
+    surface = primaryBackground,
+    surfaceVariant = secondaryBackground,
+    error = sysError,
+    onPrimary = sysWhite,
+    onPrimaryContainer = sysBlack,
+    onSecondary = sysWhite,
+    onSecondaryContainer = sysBlack,
+    onTertiary = sysBlack,
+    onBackground = sysBlack,
+    onSurface = sysBlack,
+    onSurfaceVariant = sysBlack,
+    onError = sysWhite,
+)
+
 @Immutable
 data class GAppTypography(
     val display1: TextStyle,
@@ -105,6 +131,23 @@ data class GAppTypography(
     val labelMediumEmphasized: TextStyle,
     val labelSmall: TextStyle,
     val labelSmallEmphasized: TextStyle,
+)
+
+fun GAppTypography.toMaterialTypography() = Typography(
+    displayLarge = display1,
+    displayMedium = display2,
+    displaySmall = display3,
+    headlineLarge = headline,
+    headlineMedium = headlineEmphasized,
+    titleLarge = title1,
+    titleMedium = title2,
+    titleSmall = title3,
+    bodyLarge = bodyLarge,
+    bodyMedium = bodyMedium,
+    bodySmall = bodySmall,
+    labelLarge = labelLarge,
+    labelMedium = labelMedium,
+    labelSmall = labelSmall,
 )
 
 @Immutable
@@ -271,6 +314,7 @@ val LocalGAppTypography = staticCompositionLocalOf {
         labelSmallEmphasized = TextStyle.Default,
     )
 }
+
 val LocalGShapes = staticCompositionLocalOf {
     GShapesImmut(
         maxLarge = RoundedCornerShape(ZeroCornerSize),
@@ -304,6 +348,7 @@ val LocalGColors = staticCompositionLocalOf {
 }
 
 // endregion
+
 @Composable
 fun MedTrackerTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
@@ -363,18 +408,30 @@ fun MedTrackerTheme(
         LocalGAppTypography provides gAppTypography,
         LocalGShapes provides gAppShapes,
         /* LocalMedTrackerTypography provides medTrackerTypography, */
-        content = content,
-    )
+
+    ) {
+        MaterialTheme(
+            colorScheme = medTrackerColors.toMaterialColorScheme(),
+            typography = gAppTypography.toMaterialTypography(),
+            content = content,
+        )
+    }
 }
 
 object MedTrackerTheme {
 
     val colors: MedTrackerColors
-        @Composable get() = LocalMedTrackerColors.current
+        @Composable
+        @ReadOnlyComposable
+        get() = LocalMedTrackerColors.current
     val typography: GAppTypography
-        @Composable get() = LocalGAppTypography.current
+        @Composable
+        @ReadOnlyComposable
+        get() = LocalGAppTypography.current
     val shapes: GShapesImmut
-        @Composable get() = LocalGShapes.current
+        @Composable
+        @ReadOnlyComposable
+        get() = LocalGShapes.current
 }
 
 val ButtonShape = RoundedCornerShape(percent = 50)
