@@ -63,6 +63,7 @@ constructor(
             try {
                 // get user id
                 val uid = authRepository.getUserId().getOrThrow()
+                medicationRepository.observeMedicationsForDate(date = LocalDate.now())
 
                 getCurrentMedications(uid.toString())
 
@@ -144,13 +145,13 @@ constructor(
         viewModelScope.launch {
             val uid = authRepository.getUserId().getOrThrow()
             val intake: NewUserIntake =
-                    NewUserIntake(
-                        userId = uid.toString(),
-                        medicationId = medication.id,
-                        status = status.name,
-                        presetTime = medication.intakeTime,
-                        timestamp = intakeTime
-                    )
+                NewUserIntake(
+                    userId = uid.toString(),
+                    medicationId = medication.id,
+                    status = status.name,
+                    presetTime = medication.intakeTime,
+                    timestamp = intakeTime
+                )
             newIntakeRepository.addUserIntake(uid.toString(), intake)
         }
     }
@@ -164,15 +165,15 @@ constructor(
         val todayEnd = LocalDate.now().plusDays(1).atStartOfDay().toTimestamp()
         return try {
             val querySnapshot =
-                    db.collection("User")
-                        .document(uid.toString())
-                        .collection("intakes")
-                        .whereEqualTo("medicationId", medication.id)
-                        .whereGreaterThanOrEqualTo("timestamp", todayStart)
-                        .whereLessThan("timestamp", todayEnd)
-                        .limit(1)
-                        .get(Source.SERVER)
-                        .await()
+                db.collection("User")
+                    .document(uid.toString())
+                    .collection("intakes")
+                    .whereEqualTo("medicationId", medication.id)
+                    .whereGreaterThanOrEqualTo("timestamp", todayStart)
+                    .whereLessThan("timestamp", todayEnd)
+                    .limit(1)
+                    .get(Source.SERVER)
+                    .await()
 
             if (!querySnapshot.isEmpty) {
                 if (

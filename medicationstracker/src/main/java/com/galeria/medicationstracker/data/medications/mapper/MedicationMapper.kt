@@ -25,3 +25,4 @@ fun MedicationEntity.toDomain(): Medication = Medication(
     daysOfWeek = daysOfWeek,
     intakeTime = intakeTime
 )
+

@@ -19,7 +19,7 @@ import com.galeria.medicationstracker.feature.auth.ui.ALoginScreen
 import com.galeria.medicationstracker.feature.auth.ui.ResetPasswordScreen
 import com.galeria.medicationstracker.feature.auth.ui.SignupScreen
 import com.galeria.medicationstracker.feature.medications.ui.AddMedicationScreen
-import com.galeria.medicationstracker.feature.medications.ui.DailyMedsScreen
+import com.galeria.medicationstracker.feature.medications.ui.DailyMedsScreenV2
 import com.galeria.medicationstracker.feature.medications.ui.MedicationsScreen
 import com.galeria.medicationstracker.feature.medications.ui.MoodTrackerScreen
 import com.galeria.medicationstracker.feature.medications.ui.UpdateMedicationScreen
@@ -109,7 +109,7 @@ fun MainNavHost(modifier: Modifier = Modifier) {
                     // 2. Home page.
                     is NavRoute.TodayMedications -> {
                         NavEntry(key) {
-                            DailyMedsScreen(
+                            DailyMedsScreenV2(
                                 onAddMood = { navigator.navigateTo(NavRoute.MoodCheck) },
                                 onAddIntake = {},
                             )
