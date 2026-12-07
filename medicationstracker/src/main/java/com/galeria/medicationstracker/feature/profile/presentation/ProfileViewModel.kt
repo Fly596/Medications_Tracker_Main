@@ -2,11 +2,11 @@ package com.galeria.medicationstracker.feature.profile.presentation
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.galeria.medicationstracker.data.AuthRepository
 import com.galeria.medicationstracker.data.NewUser
 import com.galeria.medicationstracker.data.NewUserIntake
 import com.galeria.medicationstracker.data.NewUserMedication
 import com.galeria.medicationstracker.data.NewUserRepository
+import com.galeria.medicationstracker.domain.auth.repository.AuthRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -43,7 +43,7 @@ constructor(
                 val uid = authRepository.getUserId().getOrNull()
                 val resultUserData =
                     userRepository.getUserData(uid.toString()).getOrThrow()
-                
+
                 _uiState.update { it.copy(user = resultUserData) }
             } catch (e: Exception) {
                 _uiState.update { it.copy(errorMessage = "ERROR: ${e.message}") }

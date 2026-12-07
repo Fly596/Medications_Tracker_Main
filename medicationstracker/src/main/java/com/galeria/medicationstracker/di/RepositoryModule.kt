@@ -9,8 +9,6 @@ import com.galeria.medicationstracker.core.firebase.datasource.MedicationDataSou
 import com.galeria.medicationstracker.core.firebase.datasource.MedicationDataSourceImpl
 import com.galeria.medicationstracker.core.firebase.datasource.UserDataSource
 import com.galeria.medicationstracker.core.firebase.datasource.UserDataSourceImpl
-import com.galeria.medicationstracker.data.AuthRepository
-import com.galeria.medicationstracker.data.AuthRepositoryImpl
 import com.galeria.medicationstracker.data.FirestoreMedicationRepository
 import com.galeria.medicationstracker.data.FirestoreMedicationRepositoryImpl
 import com.galeria.medicationstracker.data.NewIntakeRepository
@@ -21,9 +19,11 @@ import com.galeria.medicationstracker.data.NewNoteRepository
 import com.galeria.medicationstracker.data.NewNoteRepositoryImpl
 import com.galeria.medicationstracker.data.NewUserRepository
 import com.galeria.medicationstracker.data.NewUserRepositoryImpl
+import com.galeria.medicationstracker.data.auth.AuthRepositoryImpl
 import com.galeria.medicationstracker.data.auth._AuthRepositoryImpl
 import com.galeria.medicationstracker.data.medications.MedicationRepositoryImpl
 import com.galeria.medicationstracker.data.profile._UserRepositoryImpl
+import com.galeria.medicationstracker.domain.auth.repository.AuthRepository
 import com.galeria.medicationstracker.domain.auth.repository._AuthRepository
 import com.galeria.medicationstracker.domain.medications.repository.MedicationRepository
 import dagger.Binds

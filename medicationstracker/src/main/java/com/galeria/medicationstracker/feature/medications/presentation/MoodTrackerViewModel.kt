@@ -2,9 +2,9 @@ package com.galeria.medicationstracker.feature.medications.presentation
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.galeria.medicationstracker.data.AuthRepository
 import com.galeria.medicationstracker.data.NewMoodRepository
 import com.galeria.medicationstracker.data.NewUserMood
+import com.galeria.medicationstracker.domain.auth.repository.AuthRepository
 import com.google.firebase.Timestamp
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
