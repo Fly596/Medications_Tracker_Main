@@ -1,191 +1,12 @@
 package com.galeria.medicationstracker.core.ui.theme
 
+import androidx.compose.material3.Typography
+import androidx.compose.runtime.Immutable
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
-import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 
-val AppTypography =
-    MedTrackerTypography(
-        largeTitle = // display large
-            TextStyle(
-                fontSize = 57.sp,
-                fontWeight = FontWeight.Normal,
-                fontFamily = FontFamily.Default,
-                lineHeight = 64.sp,
-            ), // Used for titles and headings that need to make a strong visual impact.
-        largeTitleEmphasized =
-            TextStyle(
-                fontSize = 57.sp,
-                fontWeight = FontWeight.Bold,
-                fontFamily = FontFamily.Default,
-                lineHeight = 64.sp,
-            ), // Used for titles and headings that need to make a strong visual impact.
-        title1 =
-            // Display Medium
-            TextStyle(
-                fontSize = 45.sp,
-                fontWeight = FontWeight.Normal,
-                fontFamily = FontFamily.Default,
-                lineHeight = 52.sp,
-                // color = Color.Black
-            ),
-        title1Emphasized =
-            // Display Medium
-            TextStyle(
-                fontSize = 45.sp,
-                fontWeight = FontWeight.Bold,
-                fontFamily = FontFamily.Default,
-                lineHeight = 52.sp,
-                // color = Color.Black
-            ),
-        title2 =
-            TextStyle(
-                fontSize = 36.sp,
-                fontWeight = FontWeight.Normal,
-                fontFamily = FontFamily.Default,
-                lineHeight = 44.sp,
-                // color = Color.Black
-            ),
-        title2Emphasized =
-            TextStyle(
-                fontSize = 36.sp,
-                fontWeight = FontWeight.Bold,
-                fontFamily = FontFamily.Default,
-                lineHeight = 28.sp,
-                // color = Color.Black
-            ),
-        title3 =
-            TextStyle(
-                fontSize = 20.sp,
-                fontWeight = FontWeight.Normal,
-                fontFamily = FontFamily.Default,
-                lineHeight = 25.sp,
-                // color = Color.Black
-            ),
-        title3Emphasized =
-            TextStyle(
-                fontSize = 20.sp,
-                fontWeight = FontWeight.SemiBold,
-                fontFamily = FontFamily.Default,
-                lineHeight = 25.sp,
-                // color = Color.Black
-            ),
-        headline =
-            TextStyle(
-                fontSize = 28.sp,
-                fontWeight = FontWeight.SemiBold,
-                fontFamily = FontFamily.Default,
-                lineHeight = 36.sp,
-                // color = Color.Black
-            ),
-        headlineItalic =
-            TextStyle(
-                fontSize = 28.sp,
-                fontWeight = FontWeight.SemiBold,
-                fontStyle = FontStyle.Italic,
-                fontFamily = FontFamily.Default,
-                lineHeight = 36.sp,
-                // color = Color.Black
-            ),
-        body =
-            TextStyle(
-                fontSize = 17.sp,
-                fontWeight = FontWeight.Normal,
-                fontFamily = FontFamily.Default,
-                lineHeight = 22.sp,
-                // color = Color.Black
-            ),
-        bodyEmphasized =
-            TextStyle(
-                fontSize = 17.sp,
-                fontWeight = FontWeight.SemiBold,
-                fontFamily = FontFamily.Default,
-                lineHeight = 22.sp,
-                // color = Color.Black
-            ),
-        callout =
-            TextStyle(
-                fontSize = 16.sp,
-                fontWeight = FontWeight.Normal,
-                fontFamily = FontFamily.Default,
-                lineHeight = 21.sp,
-                // color = Color.Black
-            ),
-        calloutEmphasized =
-            TextStyle(
-                fontSize = 16.sp,
-                fontWeight = FontWeight.SemiBold,
-                fontFamily = FontFamily.Default,
-                lineHeight = 21.sp,
-                // color = Color.Black
-            ),
-        subhead =
-            TextStyle(
-                fontSize = 15.sp,
-                fontWeight = FontWeight.Normal,
-                fontFamily = FontFamily.Default,
-                lineHeight = 20.sp,
-                // color = Color.Black
-            ),
-        subheadEmphasized =
-            TextStyle(
-                fontSize = 15.sp,
-                fontWeight = FontWeight.SemiBold,
-                fontFamily = FontFamily.Default,
-                lineHeight = 20.sp,
-                // color = Color.Black
-            ),
-        footnote =
-            TextStyle(
-                fontSize = 13.sp,
-                fontWeight = FontWeight.Normal,
-                fontFamily = FontFamily.Default,
-                lineHeight = 18.sp,
-                // color = Color.Black
-            ),
-        footnoteEmphasized =
-            TextStyle(
-                fontSize = 13.sp,
-                fontWeight = FontWeight.SemiBold,
-                fontFamily = FontFamily.Default,
-                lineHeight = 18.sp,
-                // color = Color.Black
-            ),
-        caption1 =
-            TextStyle(
-                fontSize = 12.sp,
-                fontWeight = FontWeight.Normal,
-                fontFamily = FontFamily.Default,
-                lineHeight = 16.sp,
-                // color = Color.Black
-            ),
-        caption1Emphasized =
-            TextStyle(
-                fontSize = 12.sp,
-                fontWeight = FontWeight.Medium,
-                fontFamily = FontFamily.Default,
-                lineHeight = 16.sp,
-                // color = Color.Black
-            ),
-        caption2 =
-            TextStyle(
-                fontSize = 11.sp,
-                fontWeight = FontWeight.Normal,
-                fontFamily = FontFamily.Default,
-                lineHeight = 13.sp,
-                // color = Color.Black
-            ),
-        caption2Emphasized =
-            TextStyle(
-                fontSize = 11.sp,
-                fontWeight = FontWeight.SemiBold,
-                fontFamily = FontFamily.Default,
-                lineHeight = 13.sp,
-                // color = Color.Black
-            ),
-    )
 val GTypography =
     GAppTypography(
         display1 =
@@ -377,3 +198,49 @@ val GTypography =
         ),
     )
 
+@Immutable
+data class GAppTypography(
+    val display1: TextStyle,
+    val display1Emphasized: TextStyle,
+    val display2: TextStyle,
+    val display2Emphasized: TextStyle,
+    val display3: TextStyle,
+    val display3Emphasized: TextStyle,
+    val headline: TextStyle,
+    val headlineEmphasized: TextStyle,
+    val title1: TextStyle,
+    val title1Emphasized: TextStyle,
+    val title2: TextStyle,
+    val title2Emphasized: TextStyle,
+    val title3: TextStyle,
+    val title3Emphasized: TextStyle,
+    val bodyLarge: TextStyle,
+    val bodyLargeEmphasized: TextStyle,
+    val bodyMedium: TextStyle,
+    val bodyMediumEmphasized: TextStyle,
+    val bodySmall: TextStyle,
+    val bodySmallEmphasized: TextStyle,
+    val labelLarge: TextStyle,
+    val labelLargeEmphasized: TextStyle,
+    val labelMedium: TextStyle,
+    val labelMediumEmphasized: TextStyle,
+    val labelSmall: TextStyle,
+    val labelSmallEmphasized: TextStyle,
+)
+
+fun GAppTypography.toMaterialTypography() = Typography(
+    displayLarge = display1,
+    displayMedium = display2,
+    displaySmall = display3,
+    headlineLarge = headline,
+    headlineMedium = headlineEmphasized,
+    titleLarge = title1,
+    titleMedium = title2,
+    titleSmall = title3,
+    bodyLarge = bodyLarge,
+    bodyMedium = bodyMedium,
+    bodySmall = bodySmall,
+    labelLarge = labelLarge,
+    labelMedium = labelMedium,
+    labelSmall = labelSmall,
+)

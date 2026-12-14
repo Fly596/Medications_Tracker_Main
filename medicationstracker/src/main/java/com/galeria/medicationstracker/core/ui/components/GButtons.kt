@@ -28,7 +28,6 @@ import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.galeria.medicationstracker.core.ui.theme.GAppTheme
 import com.galeria.medicationstracker.core.ui.theme.MedTrackerTheme
 import com.galeria.medicationstracker.core.ui.theme.MedTrackerTheme.colors
 
@@ -57,7 +56,7 @@ fun GPrimaryButton(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
-    textStyle: TextStyle = GAppTheme.typography.labelLargeEmphasized,
+    textStyle: TextStyle = MedTrackerTheme.typography.labelLargeEmphasized,
     isError: Boolean = false,
     content: @Composable RowScope.() -> Unit,
 ) {
@@ -85,7 +84,7 @@ fun GPrimaryButton(
         onClick,
         modifier,
         enabled,
-        shape = GAppTheme.shapes.small,
+        shape = MedTrackerTheme.shapes.small,
         colors = buttonColors,
         content = { ProvideTextStyle(value = textStyle) { content() } },
     )
@@ -96,12 +95,12 @@ fun GSecondaryButton(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
-    textStyle: TextStyle = GAppTheme.typography.labelLarge,
+    textStyle: TextStyle = MedTrackerTheme.typography.labelLarge,
     contentPaddings: PaddingValues = PaddingValues(
         horizontal = 24.dp,
         vertical = 8.dp
     ),
-    shape: Shape = GAppTheme.shapes.small,
+    shape: Shape = MedTrackerTheme.shapes.small,
     content: @Composable RowScope.() -> Unit,
 ) {
     Button(
@@ -127,7 +126,7 @@ fun GTextButton(
     modifier: Modifier = Modifier,
     errorButton: Boolean = false,
     enabled: Boolean = true,
-    textStyle: TextStyle = GAppTheme.typography.bodyMedium,
+    textStyle: TextStyle = MedTrackerTheme.typography.bodyMedium,
     contentPaddings: PaddingValues = PaddingValues(
     ),
     content: @Composable RowScope.() -> Unit,
@@ -137,7 +136,7 @@ fun GTextButton(
         modifier,
         enabled,
         contentPadding = contentPaddings,
-        shape = GAppTheme.shapes.small,
+        shape = MedTrackerTheme.shapes.small,
         colors = if (errorButton) {
             ButtonDefaults.textButtonColors(
                 contentColor = colors.sysError,
@@ -160,13 +159,13 @@ fun GOutlinedButton(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
-    textStyle: TextStyle = GAppTheme.typography.labelLarge,
+    textStyle: TextStyle = MedTrackerTheme.typography.labelLarge,
     isError: Boolean = false,
     contentPaddings: PaddingValues = PaddingValues(
         horizontal = 24.dp,
         vertical = 8.dp
     ),
-    shape: Shape = GAppTheme.shapes.small,
+    shape: Shape = MedTrackerTheme.shapes.small,
     content: @Composable RowScope.() -> Unit,
 ) {
     val buttonColors =
@@ -192,7 +191,7 @@ fun GOutlinedButton(
         modifier,
         enabled,
         contentPadding = contentPaddings,
-        shape = GAppTheme.shapes.small,
+        shape = MedTrackerTheme.shapes.small,
         colors = ButtonDefaults.outlinedButtonColors(
             contentColor = colors.primaryLabel,
             disabledContentColor = colors.tertiaryLabel,
@@ -210,12 +209,12 @@ fun GTonalButton(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
-    textStyle: TextStyle = GAppTheme.typography.labelLarge,
+    textStyle: TextStyle = MedTrackerTheme.typography.labelLarge,
     contentPaddings: PaddingValues = PaddingValues(
         horizontal = 24.dp,
         vertical = 8.dp
     ),
-    shape: Shape = GAppTheme.shapes.small,
+    shape: Shape = MedTrackerTheme.shapes.small,
     content: @Composable RowScope.() -> Unit,
 ) {
     FilledTonalButton(
@@ -271,7 +270,7 @@ fun GRadioButton(
 @Preview(showBackground = true, backgroundColor = 0xFFFFFFFF)
 @Composable
 fun GPrimaryButtonPreview() {
-    GAppTheme {
+    MedTrackerTheme {
         Column {
             Row {
                 GPrimaryButton(

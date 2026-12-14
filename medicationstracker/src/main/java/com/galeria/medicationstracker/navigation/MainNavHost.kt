@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Icon
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -15,6 +16,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.navigation3.runtime.NavEntry
 import androidx.navigation3.ui.NavDisplay
+import com.galeria.medicationstracker.core.ui.theme.MedTrackerTheme.colors
 import com.galeria.medicationstracker.feature.auth.ui.ALoginScreen
 import com.galeria.medicationstracker.feature.auth.ui.ResetPasswordScreen
 import com.galeria.medicationstracker.feature.auth.ui.SignupScreen
@@ -50,6 +52,13 @@ fun MainNavHost(modifier: Modifier = Modifier) {
 
                         NavigationBarItem(
                             selected = isSelected,
+                            colors = NavigationBarItemDefaults.colors(
+                                selectedIconColor = colors.primary600,
+                                selectedTextColor = colors.primaryLabel,
+                                unselectedIconColor = colors.secondaryLabel,
+                                unselectedTextColor = colors.secondaryLabel,
+                                indicatorColor = colors.primaryTinted,
+                            ),
                             onClick = {
                                 if (!isSelected) {
                                     // Очищаем стэк до рута вкладки, чтоб не плодить мусор
