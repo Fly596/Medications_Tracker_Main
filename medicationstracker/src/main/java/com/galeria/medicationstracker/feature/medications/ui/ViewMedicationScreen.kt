@@ -22,7 +22,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -54,71 +53,65 @@ fun ViewMedicationScreen(
         }
     }
 
-    MedTrackerTheme {
-        Scaffold(
-            modifier = modifier.fillMaxSize(),
-            containerColor = MedTrackerTheme.colors.secondaryBackground,
-            topBar = {
-                TopAppBar(
-                    title = {
-                        Text(
-                            text = getTodaysDate().format(
-                                DateTimeFormatter.ofPattern(
-                                    "MMM d"
-                                )
-                            ),
-                            style = typography.display3Emphasized,
-                        )
-                    },
-                    navigationIcon = {
-                        IconButton(
-                            onClick = onNavigateToMedsList,
-                            modifier = Modifier.padding(end = 16.dp),
-                        ) {
-                            Icon(
-                                imageVector = Icons.Default.ArrowBackIosNew,
-                                contentDescription = "Back",
-                                tint = MedTrackerTheme.colors.primaryLabel,
-                                modifier = Modifier.size(24.dp)
+    Scaffold(
+        modifier = modifier.fillMaxSize(),
+        topBar = {
+            TopAppBar(
+                title = {
+                    Text(
+                        text = getTodaysDate().format(
+                            DateTimeFormatter.ofPattern(
+                                "MMM d"
                             )
-                        }
-                    },
-                    windowInsets =
-                        WindowInsets(
-                            top = 0,
-                            bottom = 0,
                         ),
-                    colors = TopAppBarDefaults.topAppBarColors(
-                        containerColor = MedTrackerTheme.colors.secondaryBackground,
-                        scrolledContainerColor = Color.Unspecified,
-                        navigationIconContentColor = MedTrackerTheme.colors.primaryLabel,
-                        titleContentColor = MedTrackerTheme.colors.primaryLabel,
-                        actionIconContentColor = Color.Unspecified
+                        style = typography.headlineMediumEmphasized,
                     )
+                },
+                navigationIcon = {
+                    IconButton(
+                        onClick = onNavigateToMedsList,
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.ArrowBackIosNew,
+                            contentDescription = "Back",
+                            modifier = Modifier.size(24.dp)
+                        )
+                    }
+                },
+                windowInsets =
+                    WindowInsets(
+                        top = 0,
+                        bottom = 0,
+                    ),
+                colors = TopAppBarDefaults.topAppBarColors(
+                    containerColor = MedTrackerTheme.colors.secondaryBackground,
+                    navigationIconContentColor = MedTrackerTheme.colors.primaryLabel,
+                    titleContentColor = MedTrackerTheme.colors.primaryLabel,
                 )
-            },
-        ) { innerPadding ->
-            Column(
-                modifier =
-                    Modifier
-                        .fillMaxWidth()
-                        .padding(innerPadding)
-                        .padding(horizontal = 16.dp),
-                verticalArrangement = Arrangement.spacedBy(16.dp),
-            ) {
-                // имя и дни приема.
-                Text(
-                    text = uiState.medication?.name ?: "",
-                    style = typography.title1Emphasized,
-                    modifier = Modifier.padding(vertical = 16.dp)
-                )
-                //MedInfoHeader(medName = uiState.medication?.name ?: "")
-                // начальная дата, total taken/skipped.
-                MedStatCard(
-                    medication = uiState.medication,
-                )
-                FlyTonalButton(onClick = onNavigateToMedsList) { Text(text = "Return") }
-            }
+            )
+        },
+        containerColor = MedTrackerTheme.colors.primaryBackground
+    ) { innerPadding ->
+        Column(
+            modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .padding(innerPadding)
+                    .padding(horizontal = 16.dp),
+            verticalArrangement = Arrangement.spacedBy(16.dp),
+        ) {
+            // имя и дни приема.
+            Text(
+                text = uiState.medication?.name ?: "",
+                style = typography.title1Emphasized,
+                modifier = Modifier.padding(vertical = 16.dp)
+            )
+            //MedInfoHeader(medName = uiState.medication?.name ?: "")
+            // начальная дата, total taken/skipped.
+            MedStatCard(
+                medication = uiState.medication,
+            )
+            FlyTonalButton(onClick = onNavigateToMedsList) { Text(text = "Return") }
         }
     }
 }

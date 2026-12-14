@@ -48,9 +48,9 @@ fun FlySimpleCard(
         colors =
             CardDefaults.cardColors(
                 containerColor = if (isPrimaryBackground) {
-                    MedTrackerTheme.colors.primaryBackground
+                    MedTrackerTheme.colors.primaryTinted
                 } else {
-                    MedTrackerTheme.colors.secondaryBackground
+                    MedTrackerTheme.colors.primaryTinted
                 },
                 contentColor = MedTrackerTheme.colors.primaryLabel,
                 disabledContainerColor = MedTrackerTheme.colors.primaryTinted,
@@ -115,7 +115,7 @@ fun FlyElevatedCardDashboard(
                 verticalArrangement = Arrangement.spacedBy(8.dp),
                 modifier = Modifier.fillMaxHeight(),
             ) {
-                Text(title, style = MedTrackerTheme.typography.headline)
+                Text(title, style = MedTrackerTheme.typography.headlineLarge)
                 Text(time, style = MedTrackerTheme.typography.bodyMedium)
                 Text(info, style = MedTrackerTheme.typography.bodyMedium)
             }

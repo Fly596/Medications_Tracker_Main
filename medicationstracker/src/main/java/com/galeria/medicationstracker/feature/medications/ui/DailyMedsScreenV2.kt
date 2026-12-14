@@ -58,7 +58,7 @@ fun DailyMedsScreenV2(
                 // today's date.
                 Text(
                     text = getTodaysDate().format(DateTimeFormatter.ofPattern("MMM d")),
-                    style = typography.display3Emphasized,
+                    style = typography.headlineMediumEmphasized,
                     color = MedTrackerTheme.colors.primaryLabel,
                 )
             }

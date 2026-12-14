@@ -54,18 +54,46 @@ val GTypography =
             lineHeight = 44.sp,
             // color = Color.Black
         ),
-        headline = TextStyle(
+        headlineLarge = TextStyle(
             fontSize = 32.sp,
             fontWeight = FontWeight(400),
             fontFamily = FontFamily.Default,
             lineHeight = 40.sp,
             // color = Color.Black
         ),
-        headlineEmphasized = TextStyle(
+        headlineLargeEmphasized = TextStyle(
             fontSize = 32.sp,
             fontWeight = FontWeight(700),
             fontFamily = FontFamily.Default,
             lineHeight = 40.sp,
+            // color = Color.Black
+        ),
+        headlineMedium = TextStyle(
+            fontSize = 28.sp,
+            fontWeight = FontWeight(400),
+            fontFamily = FontFamily.Default,
+            lineHeight = 36.sp,
+            // color = Color.Black
+        ),
+        headlineMediumEmphasized = TextStyle(
+            fontSize = 28.sp,
+            fontWeight = FontWeight(700),
+            fontFamily = FontFamily.Default,
+            lineHeight = 36.sp,
+            // color = Color.Black
+        ),
+        headlineSmall = TextStyle(
+            fontSize = 24.sp,
+            fontWeight = FontWeight(400),
+            fontFamily = FontFamily.Default,
+            lineHeight = 32.sp,
+            // color = Color.Black
+        ),
+        headlineSmallEmphasized = TextStyle(
+            fontSize = 24.sp,
+            fontWeight = FontWeight(700),
+            fontFamily = FontFamily.Default,
+            lineHeight = 32.sp,
             // color = Color.Black
         ),
         title1 = TextStyle(
@@ -206,8 +234,12 @@ data class GAppTypography(
     val display2Emphasized: TextStyle,
     val display3: TextStyle,
     val display3Emphasized: TextStyle,
-    val headline: TextStyle,
-    val headlineEmphasized: TextStyle,
+    val headlineLarge: TextStyle,
+    val headlineLargeEmphasized: TextStyle,
+    val headlineMedium: TextStyle,
+    val headlineMediumEmphasized: TextStyle,
+    val headlineSmall: TextStyle,
+    val headlineSmallEmphasized: TextStyle,
     val title1: TextStyle,
     val title1Emphasized: TextStyle,
     val title2: TextStyle,
@@ -232,8 +264,8 @@ fun GAppTypography.toMaterialTypography() = Typography(
     displayLarge = display1,
     displayMedium = display2,
     displaySmall = display3,
-    headlineLarge = headline,
-    headlineMedium = headlineEmphasized,
+    headlineLarge = headlineLarge,
+    headlineMedium = headlineLargeEmphasized,
     titleLarge = title1,
     titleMedium = title2,
     titleSmall = title3,
