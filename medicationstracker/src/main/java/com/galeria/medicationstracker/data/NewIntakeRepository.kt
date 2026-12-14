@@ -12,7 +12,7 @@ import javax.inject.Inject
 import javax.inject.Singleton
 
 interface NewIntakeRepository {
-    
+
     fun observeUserIntakes(userId: String): Flow<List<NewUserIntake>>
 
     suspend fun getUserIntake(userId: String, intakeId: String): Result<NewUserIntake>
@@ -22,7 +22,7 @@ interface NewIntakeRepository {
     suspend fun updateUserIntake(userId: String, intake: NewUserIntake): Result<Unit>
 
     suspend fun deleteUserIntake(userId: String, intakeId: String): Result<Unit>
-    
+
     suspend fun fetchIntakeStatus(
         intake: NewUserMedication,
         uid: String
@@ -137,14 +137,14 @@ class NewIntakeRepositoryImpl @Inject constructor(private val firestore: Firebas
             Result.failure(e)
         }
     }
-    
+
     override suspend fun fetchIntakeStatus(
         medication: NewUserMedication,
         uid: String,
     ): Result<Int> {
         val todayStart = LocalDate.now().atStartOfDay().toTimestamp()
         val todayEnd = LocalDate.now().plusDays(1).atStartOfDay().toTimestamp()
-        
+
         return try {
             val querySnapshot =
                 firestore
@@ -157,10 +157,10 @@ class NewIntakeRepositoryImpl @Inject constructor(private val firestore: Firebas
                     .limit(1)
                     .get()
                     .await()
-            
+
             if (!querySnapshot.isEmpty) {
                 if (
-                    querySnapshot.toObjects(NewUserIntake::class.java)[0].status.toString() ==
+                    querySnapshot.toObjects(NewUserIntake::class.java)[0].status ==
                     "TAKEN"
                 )
                     Result.success(2)

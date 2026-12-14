@@ -52,7 +52,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
-import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.galeria.medicationstracker.R
 import com.galeria.medicationstracker.core.ui.components.DayOfWeekSelector
@@ -467,14 +467,14 @@ fun IntakeTimePicker(
                     colors = TimePickerDefaults.colors(
                         clockDialColor = MaterialTheme.colorScheme.surfaceVariant,
                         clockDialSelectedContentColor = MaterialTheme.colorScheme.onSurface,
-                        clockDialUnselectedContentColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                        clockDialContentColor = MaterialTheme.colorScheme.onSurfaceVariant,
                         selectorColor = MaterialTheme.colorScheme.primary,
                         periodSelectorBorderColor = MaterialTheme.colorScheme.outline,
                         periodSelectorSelectedContentColor = MaterialTheme.colorScheme.onSurface,
-                        periodSelectorUnselectedContentColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                        periodSelectorContentColor = MaterialTheme.colorScheme.onSurfaceVariant,
                         periodSelectorSelectedContainerColor = MaterialTheme.colorScheme.primaryContainer,
                         timeSelectorSelectedContainerColor = MaterialTheme.colorScheme.primaryContainer,
-                        timeSelectorUnselectedContainerColor = MaterialTheme.colorScheme.surfaceVariant,
+                        timeSelectorContainerColor = MaterialTheme.colorScheme.surfaceVariant,
                     ),
                 )
 

@@ -22,10 +22,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.galeria.medicationstracker.R
 import com.galeria.medicationstracker.core.ui.components.FlySimpleCard
@@ -83,24 +84,26 @@ fun ViewMedicationScreen(
                         }
                     },
                     windowInsets =
-                            WindowInsets(
-                                top = 0,
-                                bottom = 0,
-                            ),
-                    colors = TopAppBarDefaults.centerAlignedTopAppBarColors(
+                        WindowInsets(
+                            top = 0,
+                            bottom = 0,
+                        ),
+                    colors = TopAppBarDefaults.topAppBarColors(
                         containerColor = MedTrackerTheme.colors.secondaryBackground,
+                        scrolledContainerColor = Color.Unspecified,
                         navigationIconContentColor = MedTrackerTheme.colors.primaryLabel,
                         titleContentColor = MedTrackerTheme.colors.primaryLabel,
+                        actionIconContentColor = Color.Unspecified
                     )
                 )
             },
         ) { innerPadding ->
             Column(
                 modifier =
-                        Modifier
-                            .fillMaxWidth()
-                            .padding(innerPadding)
-                            .padding(horizontal = 16.dp),
+                    Modifier
+                        .fillMaxWidth()
+                        .padding(innerPadding)
+                        .padding(horizontal = 16.dp),
                 verticalArrangement = Arrangement.spacedBy(16.dp),
             ) {
                 // имя и дни приема.

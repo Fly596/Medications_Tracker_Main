@@ -62,7 +62,6 @@ dependencies {
     implementation(libs.lifecycle.viewmodel.compose)
     implementation(libs.play.services.location)
     implementation(libs.androidx.material.icons.extended.android)
-    implementation(libs.com.google.dagger.hilt.android.gradle.plugin)
     implementation(libs.androidx.appcompat)
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
@@ -77,6 +76,8 @@ dependencies {
 
     implementation(libs.hilt.android)
     ksp(libs.hilt.android.compiler)
+    ksp(libs.kotlinmetadata)
+    ksp(libs.kotlinxmetadata)
     // Hilt
     implementation(libs.androidx.hilt.navigation.compose)
 
@@ -89,7 +90,6 @@ dependencies {
     // navigation 3
     implementation(libs.androidx.navigation3.ui)
     implementation(libs.androidx.navigation3.runtime)
-    implementation(libs.androidx.lifecycle.viewmodel.navigation3)
     implementation(libs.androidx.material3.adaptive.navigation3)
     implementation(libs.kotlinx.serialization.core)
 

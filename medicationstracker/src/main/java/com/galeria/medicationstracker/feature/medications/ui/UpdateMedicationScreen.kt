@@ -29,7 +29,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
-import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.galeria.medicationstracker.R
 import com.galeria.medicationstracker.core.ui.components.DayOfWeekSelector
@@ -87,10 +87,10 @@ fun UpdateMedicationScreen(
             ) { */
             LazyColumn(
                 modifier =
-                        modifier
-                            .fillMaxWidth()
-                            .padding(innerPadding)
-                            .padding(horizontal = 16.dp),
+                    modifier
+                        .fillMaxWidth()
+                        .padding(innerPadding)
+                        .padding(horizontal = 16.dp),
                 verticalArrangement = Arrangement.spacedBy(16.dp),
             ) {
                 // Name input.
@@ -203,8 +203,8 @@ fun UpdateMedicationScreen(
 
                     MyTextField(
                         value =
-                                state.value.dosage
-                                    .toString(), // Assuming you have a medStrength state property
+                            state.value.dosage
+                                .toString(), // Assuming you have a medStrength state property
                         onValueChange = {
                             if (it.isEmpty()) {
                                 viewModel.updateStrength(0f)
@@ -318,11 +318,11 @@ fun NewIntakeTimePicker(
 ) {
     val currentTime = Calendar.getInstance()
     val timePickerState =
-            rememberTimePickerState(
-                initialHour = currentTime.get(Calendar.HOUR_OF_DAY),
-                initialMinute = currentTime.get(Calendar.MINUTE),
-                is24Hour = false,
-            )
+        rememberTimePickerState(
+            initialHour = currentTime.get(Calendar.HOUR_OF_DAY),
+            initialMinute = currentTime.get(Calendar.MINUTE),
+            is24Hour = false,
+        )
     val time = LocalTime.of(timePickerState.hour, timePickerState.minute)
     val dtf = DateTimeFormatter.ofPattern("HH:mm")
 
